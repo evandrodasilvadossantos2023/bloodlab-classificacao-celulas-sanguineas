@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.vendor/
+
+# Base baixada, resultados e modelos treinados (grandes; são recriados pelo programa)
+dados/
+resultados/
+
+# Saídas de empacotamento
+build/
+dist/
+pacote/
+*.spec
