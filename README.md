@@ -4,7 +4,6 @@
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 
 **Classificação de células sanguíneas com Random Forest, SVM e rede neural convolucional.**
-Desenvolvido por **Evandro Santos**.
 
 ![Interface do BloodLab](docs/interface.png)
 
