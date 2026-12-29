@@ -1,3 +1,5 @@
+<div align="justify">
+
 # BloodLab
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
@@ -255,3 +257,5 @@ Ao usar os dados (licença CC BY 4.0), cite também:
 ## Licença
 
 Código sob licença [MIT](LICENSE), © 2026 Evandro Santos. Os instaladores incluem bibliotecas de terceiros com licenças próprias, entre elas o PyQt6 (GPL v3).
+
+</div>
