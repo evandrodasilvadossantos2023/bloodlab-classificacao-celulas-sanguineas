@@ -1,7 +1,10 @@
 # BloodLab
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25730756-1682D4.svg)](https://doi.org/10.5281/zenodo.25730756)
-[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![PyQt6](https://img.shields.io/badge/Interface-PyQt6-41CD52)
+![Versão 1.0](https://img.shields.io/badge/vers%C3%A3o-1.0-d5333b)
+![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25730755-1682D4)](https://doi.org/10.5281/zenodo.25730755)
 
 **Classificação de células sanguíneas com Random Forest, SVM e rede neural convolucional.**
 Desenvolvido por **Evandro Santos**.
