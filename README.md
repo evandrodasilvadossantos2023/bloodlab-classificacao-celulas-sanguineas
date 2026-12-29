@@ -2,10 +2,19 @@
 
 # BloodLab
 
-![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![PyQt6](https://img.shields.io/badge/Interface-PyQt6-41CD52)
-![Versão 1.0](https://img.shields.io/badge/vers%C3%A3o-1.0-d5333b)
-![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)
+[![Python](https://img.shields.io/badge/Python%203.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![PyQt6](https://img.shields.io/badge/PyQt6-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt/)
+[![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://numpy.org)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org)
+[![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org)
+[![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?logo=python&logoColor=white)](https://matplotlib.org)
+
+[![Versão](https://img.shields.io/github/v/release/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas?label=vers%C3%A3o&color=d5333b)](https://github.com/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas/total?label=downloads&color=2ea44f)](https://github.com/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas/releases)
+[![Compilação](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas/release.yml?label=compila%C3%A7%C3%A3o)](https://github.com/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas/actions/workflows/release.yml)
+[![Última atualização](https://img.shields.io/github/last-commit/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas?label=atualizado)](https://github.com/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas/commits/main)
+[![Licença](https://img.shields.io/github/license/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas?label=licen%C3%A7a)](LICENSE)
+[![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)](#limitações)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25730755-1682D4)](https://doi.org/10.5281/zenodo.25730755)
 
 **Classificação de células sanguíneas com Random Forest, SVM e rede neural convolucional.**
