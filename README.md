@@ -1,6 +1,6 @@
 # BloodLab
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25730756.svg)](https://doi.org/10.5281/zenodo.25730756)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25730756-1682D4.svg)](https://doi.org/10.5281/zenodo.25730756)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 
 **Classificação de células sanguíneas com Random Forest, SVM e rede neural convolucional.**
