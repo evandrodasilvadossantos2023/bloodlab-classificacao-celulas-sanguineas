@@ -7,7 +7,6 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25730755-1682D4)](https://doi.org/10.5281/zenodo.25730755)
 
 **Classificação de células sanguíneas com Random Forest, SVM e rede neural convolucional.**
-Desenvolvido por **Evandro Santos**.
 
 ![Interface do BloodLab](docs/interface.png)
 
