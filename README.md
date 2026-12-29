@@ -45,7 +45,7 @@ O programa **não** analisa fotos ou lâminas enviadas pelo usuário. Ele é um 
 
 ## Download e instalação
 
-Os instaladores ficam na página de [**Releases**](https://github.com/evandrosantos-cods/bloodlab-classificacao-celulas-sanguineas/releases/latest). Não é preciso instalar Python.
+Os instaladores ficam na página de [**Releases**](https://github.com/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas/releases/latest). Não é preciso instalar Python.
 
 | Sistema | Arquivo | Como instalar |
 |---|---|---|
@@ -200,7 +200,7 @@ O tempo de treino inclui a busca de configurações e a gravação do modelo. O 
 Requer Python 3.11 ou mais novo.
 
 ```bash
-git clone https://github.com/evandrosantos-cods/bloodlab-classificacao-celulas-sanguineas.git
+git clone https://github.com/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas.git
 cd bloodlab-classificacao-celulas-sanguineas
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate

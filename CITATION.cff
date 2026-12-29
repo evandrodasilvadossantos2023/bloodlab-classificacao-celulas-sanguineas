@@ -10,4 +10,4 @@ license: MIT
 version: "1.0.0"
 date-released: "2026-12-28"
 keywords: ["hematologia", "biomedicina", "aprendizado de máquina", "BloodMNIST", "CNN"]
-repository-code: "https://github.com/evandrosantos-cods/bloodlab-classificacao-celulas-sanguineas"
+repository-code: "https://github.com/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas"
