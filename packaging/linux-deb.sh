@@ -20,7 +20,7 @@ cat > "$raiz/DEBIAN/control" <<FIM
 Package: bloodlab
 Version: $versao
 Architecture: amd64
-Maintainer: Evandro Santos <evandrodasilvadossantos2023@users.noreply.github.com>
+Maintainer: Evandro Santos <evandrosantos-cods@users.noreply.github.com>
 Depends: libegl1, libgl1, libxkbcommon-x11-0, libxcb-cursor0, libxcb-icccm4, libxcb-keysyms1, libxcb-image0, libxcb-render-util0, libxcb-shape0, libxcb-xinerama0, libdbus-1-3
 Section: science
 Priority: optional
