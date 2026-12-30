@@ -7,7 +7,7 @@
 [![Downloads](https://img.shields.io/github/downloads/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas/total?label=downloads&color=2ea44f)](https://github.com/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas/releases)
 [![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)](#limitações)
 [![Inno Setup](https://img.shields.io/badge/Inno%20Setup-264B99)](https://jrsoftware.org/isinfo.php)
-[![Licença](https://img.shields.io/github/license/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas?label=licen%C3%A7a)](LICENSE)
+[![Licença: direitos reservados](https://img.shields.io/badge/licen%C3%A7a-direitos%20reservados-lightgrey)](LICENSE)
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?logo=python&logoColor=white)](https://matplotlib.org)
 [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://numpy.org)
 [![PyQt6](https://img.shields.io/badge/PyQt6-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt/)
@@ -266,6 +266,8 @@ Ao usar os dados (licença CC BY 4.0), cite também:
 
 ## Licença
 
-Código sob licença [MIT](LICENSE), © 2026 Evandro Santos. Os instaladores incluem bibliotecas de terceiros com licenças próprias, entre elas o PyQt6 (GPL v3).
+Copyright (c) 2026 Evandro Santos. Todos os direitos reservados. Veja as condições em [LICENSE](LICENSE).
+
+Os instaladores incluem o PyQt6, licenciado sob a GPL v3, e a redistribuição deles segue os termos dessa licença.
 
 </div>

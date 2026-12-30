@@ -3,7 +3,7 @@
 Treina Random Forest, SVM e uma CNN, escolhe cada modelo apenas pela partição de
 validação e avalia uma única vez na partição de teste oficial.
 
-Desenvolvido por Evandro Santos. Licença MIT.
+Desenvolvido por Evandro Santos. Todos os direitos reservados.
 """
 import copy
 import csv

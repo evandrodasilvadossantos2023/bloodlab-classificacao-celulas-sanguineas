@@ -1,6 +1,6 @@
 """Interface gráfica do BloodLab (PyQt6).
 
-Desenvolvido por Evandro Santos. Licença MIT.
+Desenvolvido por Evandro Santos. Todos os direitos reservados.
 """
 import json
 import sys
