@@ -6,6 +6,8 @@ abstract: "Comparação reprodutível entre Random Forest, SVM e uma rede neural
 authors:
   - family-names: "Santos"
     given-names: "Evandro"
+    orcid: "https://orcid.org/0009-0003-6978-953X"
+    affiliation: "Universidade Tecnológica Federal do Paraná (UTFPR)"
 license-url: "https://github.com/evandrosantos-codes/bloodlab-classificacao-celulas-sanguineas/blob/main/LICENSE"
 version: "1.1.0"
 date-released: "2026-12-30"
