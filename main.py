@@ -4,6 +4,7 @@ python main.py                     abre a interface
 python main.py --sem-interface     roda o experimento no terminal
 python main.py --selftest          verifica o programa com dados aleatórios
 """
+
 import argparse
 import sys
 import tempfile
@@ -15,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 def autoteste():
     """Percorre o experimento e a interface inteiros, sem rede e sem tocar nos resultados do usuário."""
-    from PyQt6.QtWidgets import QApplication
+    from PySide6.QtWidgets import QApplication
 
     from bloodlab.app import Janela
     from bloodlab.experimento import base_sintetica, executar
@@ -44,9 +45,11 @@ def main():
         return autoteste()
     if opcoes.sem_interface:
         from bloodlab.experimento import executar
+
         executar(opcoes.epochs)
         return 0
     from bloodlab.app import abrir_janela
+
     return abrir_janela()
 
 

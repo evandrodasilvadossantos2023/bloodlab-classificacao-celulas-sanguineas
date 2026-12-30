@@ -5,6 +5,7 @@ validação e avalia uma única vez na partição de teste oficial.
 
 Desenvolvido por Evandro Santos. Todos os direitos reservados.
 """
+
 import copy
 import csv
 import hashlib
@@ -33,8 +34,16 @@ from . import __author__, __version__
 
 matplotlib.use("Agg")
 
-CLASSES = ["Basófilo", "Eosinófilo", "Eritroblasto", "Granulócito imaturo",
-           "Linfócito", "Monócito", "Neutrófilo", "Plaqueta"]
+CLASSES = [
+    "Basófilo",
+    "Eosinófilo",
+    "Eritroblasto",
+    "Granulócito imaturo",
+    "Linfócito",
+    "Monócito",
+    "Neutrófilo",
+    "Plaqueta",
+]
 MODELOS = ["Random Forest", "SVM", "CNN"]
 PARTICOES = ["train", "val", "test"]
 URL = "https://zenodo.org/records/10519652/files/bloodmnist.npz?download=1"
@@ -85,10 +94,16 @@ class CNN(nn.Module):
     def __init__(self):
         super().__init__()
         self.net = nn.Sequential(
-            nn.Conv2d(3, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
-            nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+            nn.Conv2d(3, 16, 3, padding=1),
+            nn.ReLU(),
+            nn.MaxPool2d(2),
+            nn.Conv2d(16, 32, 3, padding=1),
+            nn.ReLU(),
+            nn.MaxPool2d(2),
             nn.Flatten(),
-            nn.Linear(32 * 7 * 7, 64), nn.ReLU(), nn.Dropout(0.25),
+            nn.Linear(32 * 7 * 7, 64),
+            nn.ReLU(),
+            nn.Dropout(0.25),
             nn.Linear(64, len(CLASSES)),
         )
 
@@ -130,7 +145,8 @@ def _treinar_cnn(x, y, epocas, semente, log):
     criterio = nn.CrossEntropyLoss()
     treino = torch.utils.data.TensorDataset(x["train"], torch.from_numpy(y["train"]).long())
     lotes = torch.utils.data.DataLoader(
-        treino, batch_size=128, shuffle=True, generator=torch.Generator().manual_seed(semente))
+        treino, batch_size=128, shuffle=True, generator=torch.Generator().manual_seed(semente)
+    )
     alvo_val = torch.from_numpy(y["val"]).long()
     historico, menor_perda, melhor_estado, melhor_epoca, paciencia = [], float("inf"), None, 0, 0
     for epoca in range(1, epocas + 1):
@@ -157,8 +173,14 @@ def _treinar_cnn(x, y, epocas, semente, log):
     modelo.eval()
     predicao_val = _logits(modelo, x["val"]).argmax(1).numpy()
     f1_val = f1_score(y["val"], predicao_val, average="macro", zero_division=0)
-    config = {"lr": 0.001, "batch_size": 128, "max_epochs": epocas, "best_epoch": melhor_epoca,
-              "early_stopping": "val_loss; patience=4", "augmentation": False}
+    config = {
+        "lr": 0.001,
+        "batch_size": 128,
+        "max_epochs": epocas,
+        "best_epoch": melhor_epoca,
+        "early_stopping": "val_loss; patience=4",
+        "augmentation": False,
+    }
     return modelo, config, f1_val, historico
 
 
@@ -167,7 +189,8 @@ def _metricas(y_real, y_previsto):
     indices = range(len(CLASSES))
     matriz = confusion_matrix(y_real, y_previsto, labels=indices)
     precisao, sensibilidade, f1, suporte = precision_recall_fscore_support(
-        y_real, y_previsto, labels=indices, zero_division=0)
+        y_real, y_previsto, labels=indices, zero_division=0
+    )
     vn = matriz.sum() - matriz.sum(0) - matriz.sum(1) + matriz.diagonal()
     fp = matriz.sum(0) - matriz.diagonal()
     especificidade = vn / (vn + fp)
@@ -179,8 +202,14 @@ def _metricas(y_real, y_previsto):
         "especificidade_macro": float(especificidade.mean()),
     }
     por_classe = [
-        {"classe": nome, "precisao": float(precisao[i]), "sensibilidade": float(sensibilidade[i]),
-         "f1": float(f1[i]), "especificidade": float(especificidade[i]), "suporte": int(suporte[i])}
+        {
+            "classe": nome,
+            "precisao": float(precisao[i]),
+            "sensibilidade": float(sensibilidade[i]),
+            "f1": float(f1[i]),
+            "especificidade": float(especificidade[i]),
+            "suporte": int(suporte[i]),
+        }
         for i, nome in enumerate(CLASSES)
     ]
     return geral, por_classe, matriz
@@ -191,8 +220,15 @@ def _figura_matriz(matriz, nome, destino):
     eixo = figura.subplots()
     eixo.imshow(matriz, cmap="Blues")
     n = range(len(CLASSES))
-    eixo.set(xticks=n, yticks=n, xticklabels=CLASSES, yticklabels=CLASSES,
-             xlabel="Predição", ylabel="Classe real", title=nome)
+    eixo.set(
+        xticks=n,
+        yticks=n,
+        xticklabels=CLASSES,
+        yticklabels=CLASSES,
+        xlabel="Predição",
+        ylabel="Classe real",
+        title=nome,
+    )
     eixo.tick_params(axis="x", rotation=70)
     for i in n:
         for j in n:
@@ -213,11 +249,11 @@ def _gravar_saidas(pasta, conteudo, y_teste, predicoes):
         escritor = csv.writer(arquivo)
         escritor.writerow(["indice_teste", "classe_real"] + list(predicoes))
         escritor.writerows(
-            [i, int(real)] + [int(predicoes[nome][i]) for nome in predicoes] for i, real in enumerate(y_teste))
+            [i, int(real)] + [int(predicoes[nome][i]) for nome in predicoes] for i, real in enumerate(y_teste)
+        )
     figura = Figure(figsize=(9, 5))
     eixo = figura.subplots()
-    eixo.bar([r["modelo"] for r in linhas], [r["f1_macro"] for r in linhas],
-             color=["#06b6d4", "#6366f1", "#10b981"])
+    eixo.bar([r["modelo"] for r in linhas], [r["f1_macro"] for r in linhas], color=["#06b6d4", "#6366f1", "#10b981"])
     eixo.set(ylim=(0, 1), ylabel="F1 macro no teste", title="Comparação BloodMNIST")
     figura.tight_layout()
     figura.savefig(pasta / "comparacao.png", dpi=160)
@@ -226,13 +262,15 @@ def _gravar_saidas(pasta, conteudo, y_teste, predicoes):
         f"BloodLab {__version__}, desenvolvido por {__author__}\n\n"
         + "\n".join(
             f"{r['modelo']}: acurácia {r['acuracia']:.2%}; F1 macro {r['f1_macro']:.4f}; "
-            f"treinamento e seleção {r['treino_s']:.1f} s." for r in linhas)
+            f"treinamento e seleção {r['treino_s']:.1f} s."
+            for r in linhas
+        )
         + "\n\nSeleção tradicional por F1 macro na validação; CNN por menor perda de validação. "
-          "Teste oficial usado somente após seleção. Tempos incluem seleção e gravação dos modelos. "
-          "Uma semente; sem validação externa ou inferência de superioridade estatística. "
-          "Imagens normais em baixa resolução; não constitui diagnóstico clínico.\n"
-          "Fontes: https://medmnist.com/v2 ; https://doi.org/10.1038/s41597-022-01721-8 ; "
-          "https://doi.org/10.1016/j.dib.2020.105474\n"
+        "Teste oficial usado somente após seleção. Tempos incluem seleção e gravação dos modelos. "
+        "Uma semente; sem validação externa ou inferência de superioridade estatística. "
+        "Imagens normais em baixa resolução; não constitui diagnóstico clínico.\n"
+        "Fontes: https://medmnist.com/v2 ; https://doi.org/10.1038/s41597-022-01721-8 ; "
+        "https://doi.org/10.1016/j.dib.2020.105474\n"
     )
     (pasta / "relatorio.txt").write_text(texto, encoding="utf-8")
 
@@ -267,8 +305,11 @@ def executar(epocas=15, semente=42, log=print, base=None, pasta=None):
         else:
             modelo, config, tentativas, f1_val, teste_plano = _treinar_classico(nome, x, y, semente, log)
             joblib.dump(modelo, pasta / (nome.replace(" ", "_") + ".joblib"))
-            complexidade = ({"trees": len(modelo.estimators_)} if nome == "Random Forest"
-                            else {"support_vectors": int(modelo.n_support_.sum())})
+            complexidade = (
+                {"trees": len(modelo.estimators_)}
+                if nome == "Random Forest"
+                else {"support_vectors": int(modelo.n_support_.sum())}
+            )
         treino = time.perf_counter() - inicio
 
         inicio = time.perf_counter()
@@ -279,10 +320,22 @@ def executar(epocas=15, semente=42, log=print, base=None, pasta=None):
         inferencia = time.perf_counter() - inicio
 
         geral, por_classe, matriz = _metricas(y["test"], previsto)
-        linhas.append({"modelo": nome, **geral, "treino_s": treino,
-                       "inferencia_ms_imagem": inferencia / len(previsto) * 1000, "f1_validacao": float(f1_val)})
-        detalhes[nome] = {"config": config, "candidatos": tentativas, "complexidade": complexidade,
-                          "matriz": matriz.tolist(), "classes": por_classe}
+        linhas.append(
+            {
+                "modelo": nome,
+                **geral,
+                "treino_s": treino,
+                "inferencia_ms_imagem": inferencia / len(previsto) * 1000,
+                "f1_validacao": float(f1_val),
+            }
+        )
+        detalhes[nome] = {
+            "config": config,
+            "candidatos": tentativas,
+            "complexidade": complexidade,
+            "matriz": matriz.tolist(),
+            "classes": por_classe,
+        }
         predicoes[nome] = previsto
         _figura_matriz(matriz, nome, pasta / (nome.replace(" ", "_") + "_matriz.png"))
         log(f"{nome}: acurácia {geral['acuracia']:.2%}; F1 macro {geral['f1_macro']:.4f}")
@@ -292,12 +345,25 @@ def executar(epocas=15, semente=42, log=print, base=None, pasta=None):
         "resultados": linhas,
         "detalhes": detalhes,
         "historico_cnn": historico,
-        "ambiente": {"python": sys.version, "sistema": platform.platform(), "processador": platform.processor(),
-                     "numpy": np.__version__, "torch": torch.__version__, "sklearn": sklearn.__version__,
-                     "matplotlib": matplotlib.__version__, "semente": semente, "dispositivo": "CPU"},
-        "dados": {"url": URL, "md5": MD5, "licenca": "CC BY 4.0",
-                  "particoes": {p: len(y[p]) for p in PARTICOES}, "resolucao": "28x28 RGB",
-                  "obtencao": time.strftime("%Y-%m-%d")},
+        "ambiente": {
+            "python": sys.version,
+            "sistema": platform.platform(),
+            "processador": platform.processor(),
+            "numpy": np.__version__,
+            "torch": torch.__version__,
+            "sklearn": sklearn.__version__,
+            "matplotlib": matplotlib.__version__,
+            "semente": semente,
+            "dispositivo": "CPU",
+        },
+        "dados": {
+            "url": URL,
+            "md5": MD5,
+            "licenca": "CC BY 4.0",
+            "particoes": {p: len(y[p]) for p in PARTICOES},
+            "resolucao": "28x28 RGB",
+            "obtencao": time.strftime("%Y-%m-%d"),
+        },
     }
     _gravar_saidas(pasta, conteudo, y["test"], predicoes)
     log(f"Concluído: {pasta}")

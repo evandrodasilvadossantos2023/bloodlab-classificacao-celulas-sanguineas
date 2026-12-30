@@ -1,4 +1,5 @@
 """Testes do protocolo. Rodam sem rede: python -m unittest discover -s tests"""
+
 import sys
 import tempfile
 import unittest
@@ -8,7 +9,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from bloodlab.experimento import CLASSES, CNN, _metricas, base_sintetica, executar  # noqa: E402
+from bloodlab.experimento import CLASSES, CNN, _metricas, base_sintetica, executar
 
 
 class TestProtocolo(unittest.TestCase):
@@ -25,8 +26,16 @@ class TestProtocolo(unittest.TestCase):
         with tempfile.TemporaryDirectory() as pasta:
             saida, dados = executar(epocas=1, base=base_sintetica(), pasta=Path(pasta), log=lambda _: None)
             self.assertEqual([r["modelo"] for r in dados["resultados"]], ["Random Forest", "SVM", "CNN"])
-            for nome in ["resultados.json", "comparacao.csv", "predicoes.csv", "relatorio.txt",
-                         "comparacao.png", "CNN.pt", "SVM.joblib", "Random_Forest.joblib"]:
+            for nome in [
+                "resultados.json",
+                "comparacao.csv",
+                "predicoes.csv",
+                "relatorio.txt",
+                "comparacao.png",
+                "CNN.pt",
+                "SVM.joblib",
+                "Random_Forest.joblib",
+            ]:
                 self.assertTrue((saida / nome).is_file(), nome)
             self.assertEqual(np.array(dados["detalhes"]["CNN"]["matriz"]).sum(), 40)
 
